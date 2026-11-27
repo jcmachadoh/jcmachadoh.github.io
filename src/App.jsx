@@ -3,6 +3,8 @@ import { Routes, Route, useNavigate } from 'react-router-dom';
 import { ThemeProvider, createTheme, CssBaseline } from '@mui/material';
 import { SiteLayout } from './layouts/SiteLayout';
 import { REDIRECT_STORAGE_KEY } from './admin/config';
+import { PaymentSuccess } from './pages/payments/PaymentSuccess';
+import { PaymentFailed } from './pages/payments/PaymentFailed';
 
 const AdminPage = React.lazy(() =>
     import('./admin/AdminPage').then((module) => ({ default: module.AdminPage }))
@@ -60,6 +62,8 @@ export default function App() {
             </Suspense>
           }
         />
+        <Route path="/payments/success" element={<PaymentSuccess />} />
+        <Route path="/payments/failed" element={<PaymentFailed />} />
         <Route path="*" element={<SiteLayout isDarkMode={darkMode} toggleTheme={toggleTheme} />} />
       </Routes>
     </ThemeProvider>
