@@ -20,27 +20,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
         
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 11.9.0
-          
       - name: Set up Node
         uses: actions/setup-node@v5
         with:
           node-version: 22
-          cache: 'pnpm'
+          cache: 'yarn'
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-        
+        run: yarn install --frozen-lockfile
+
       - name: Build with Vite
-        run: pnpm run build
+        run: yarn run build
         
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist' # <-- ESTO ES LO QUE ARREGLA TU ERROR
+          path: './dist'
 
   deploy:
     environment:
